@@ -1,0 +1,38 @@
+{
+  "model": "nano_stage1",
+  "weights": "models\\nano\\stage1\\nano_stage1.pt",
+  "weights_sha256": "6c53fd919b99d3c547f682c198e58887f030da202ccb7bbd9bedce435a3ffb6b",
+  "dataset": "dataset\\universal_golden_test_1200",
+  "dataset_fingerprint_sha256": "c1e11d9a1487bf079fc438806c40c87d661111066de32f4e30835056c21965ef",
+  "images": 1200,
+  "gt_boxes": 4899,
+  "settings": {
+    "imgsz": 640,
+    "conf_for_ap": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "split": "test",
+    "device": "cpu"
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.8313943672405415,
+    "metrics/recall(B)": 0.7338232292304552,
+    "metrics/mAP50(B)": 0.8271544025995635,
+    "metrics/mAP50-95(B)": 0.49233380562014,
+    "fitness": 0.49233380562014
+  },
+  "operating_point_025": {
+    "confidence": 0.25,
+    "match_iou": 0.5,
+    "tp": 3622,
+    "fp": 776,
+    "fn": 1277,
+    "precision": 0.823556161891769,
+    "recall": 0.7393345580730761,
+    "negative_images": 250,
+    "negative_images_with_fp": 20,
+    "negative_image_fpr": 0.08
+  },
+  "elapsed_seconds": 89.30252528190613,
+  "scope": "Current local benchmark. Exact train/source overlap audited separately; not a certified all-camera independent test."
+}

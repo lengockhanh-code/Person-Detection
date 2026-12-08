@@ -1,0 +1,17 @@
+{
+  "id": "ldnghiu/person-high-recall-v2-from-stage2",
+  "title": "Person High Recall v2 from Stage2",
+  "code_file": "train_large_high_recall_v2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ngytfd/person-camera-refine-cctv",
+    "ldnghiu/person-refined-stage2-best-model"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

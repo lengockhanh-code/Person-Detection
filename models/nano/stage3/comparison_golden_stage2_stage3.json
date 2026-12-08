@@ -1,0 +1,160 @@
+{
+  "evaluated_on": "2026-12-03",
+  "dataset": "dataset/universal_golden_test",
+  "dataset_fingerprint_sha256": "2593dc5cb12931e77361cc7a14e2a53d53b20d58eae3dc21ba98d2b9ffcd78f0",
+  "images": 1200,
+  "gt_boxes": 4980,
+  "settings": {
+    "imgsz": 640,
+    "confidence_for_ap": 0.001,
+    "nms_iou": 0.7,
+    "match_iou": 0.5,
+    "max_det": 300,
+    "augment": false,
+    "precision": "float32",
+    "device": "cpu",
+    "ultralytics": "8.4.210",
+    "ap_method": "Ultralytics ap_per_class 101-point",
+    "precision_recall_selection": "Ultralytics smoothed F1 optimum at IoU 0.50; selected independently for whole Golden and Dong La subgroup.",
+    "additional_operating_point_confidence": 0.25
+  },
+  "checkpoints": [
+    {
+      "model": "nano_stage2",
+      "weights": "models\\nano\\stage2\\nano_stage2.pt",
+      "weights_sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f"
+    },
+    {
+      "model": "nano_stage3_500",
+      "weights": "models\\nano\\stage3\\500\\nano_stage3_500.pt",
+      "weights_sha256": "1786b9a44c2291cafba35fa9ba2f49f028901e89855e9fc5575d6864f7f2c71c"
+    },
+    {
+      "model": "nano_stage3_1000",
+      "weights": "models\\nano\\stage3\\1000\\nano_stage3_1000.pt",
+      "weights_sha256": "ca6cb327eed3a269647fcb115fd463963c2e4aaab1949e252c35a0f9aa41ae0c"
+    },
+    {
+      "model": "nano_stage3_3000",
+      "weights": "models\\nano\\stage3\\3000\\nano_stage3_3000.pt",
+      "weights_sha256": "2819e54ed0d462ac91358fee53c99193ca5de240417948f8d5ef96743e034ff3"
+    },
+    {
+      "model": "nano_stage3_full",
+      "weights": "models\\nano\\stage3\\full\\nano_stage3_full.pt",
+      "weights_sha256": "88ef7f76cd1fdab20ebad5e3535e55e76ef69b16f1457eb7968957d758d050ed"
+    }
+  ],
+  "results": [
+    {
+      "model": "nano_stage2",
+      "scope": "all",
+      "images": 1200,
+      "gt_boxes": 4980,
+      "precision": 0.8818089147990861,
+      "recall": 0.8156626506024096,
+      "f1": 0.8474470046274193,
+      "map50": 0.8977985480633982,
+      "map50_95": 0.5126811197245316
+    },
+    {
+      "model": "nano_stage2",
+      "scope": "dongla",
+      "images": 400,
+      "gt_boxes": 3910,
+      "precision": 0.885026931988613,
+      "recall": 0.8248930414681861,
+      "f1": 0.8539026025100573,
+      "map50": 0.9083816487868229,
+      "map50_95": 0.5142980612981543
+    },
+    {
+      "model": "nano_stage3_500",
+      "scope": "all",
+      "images": 1200,
+      "gt_boxes": 4980,
+      "precision": 0.9150622324070948,
+      "recall": 0.8152610441767069,
+      "f1": 0.8622834832942227,
+      "map50": 0.893175041886443,
+      "map50_95": 0.5613612112922195
+    },
+    {
+      "model": "nano_stage3_500",
+      "scope": "dongla",
+      "images": 400,
+      "gt_boxes": 3910,
+      "precision": 0.9357403434548228,
+      "recall": 0.8739130434782608,
+      "f1": 0.9037705202098304,
+      "map50": 0.9417396873044673,
+      "map50_95": 0.6060086398701321
+    },
+    {
+      "model": "nano_stage3_1000",
+      "scope": "all",
+      "images": 1200,
+      "gt_boxes": 4980,
+      "precision": 0.9306369130728407,
+      "recall": 0.8367469879518072,
+      "f1": 0.8811980616537339,
+      "map50": 0.905456331255867,
+      "map50_95": 0.5823097789958196
+    },
+    {
+      "model": "nano_stage3_1000",
+      "scope": "dongla",
+      "images": 400,
+      "gt_boxes": 3910,
+      "precision": 0.9430839055421966,
+      "recall": 0.8971867007672635,
+      "f1": 0.9195629543384936,
+      "map50": 0.9509062450072492,
+      "map50_95": 0.6282355937017743
+    },
+    {
+      "model": "nano_stage3_3000",
+      "scope": "all",
+      "images": 1200,
+      "gt_boxes": 4980,
+      "precision": 0.9076351499341975,
+      "recall": 0.834136546184739,
+      "f1": 0.8693351153299271,
+      "map50": 0.8993098987221959,
+      "map50_95": 0.5789203101795739
+    },
+    {
+      "model": "nano_stage3_3000",
+      "scope": "dongla",
+      "images": 400,
+      "gt_boxes": 3910,
+      "precision": 0.9271824857100275,
+      "recall": 0.908695652173913,
+      "f1": 0.9178459900476963,
+      "map50": 0.9559593882099767,
+      "map50_95": 0.6327678014033259
+    },
+    {
+      "model": "nano_stage3_full",
+      "scope": "all",
+      "images": 1200,
+      "gt_boxes": 4980,
+      "precision": 0.9085737625193381,
+      "recall": 0.8261527380041765,
+      "f1": 0.8654052397972608,
+      "map50": 0.8807352517494329,
+      "map50_95": 0.5606026399606552
+    },
+    {
+      "model": "nano_stage3_full",
+      "scope": "dongla",
+      "images": 400,
+      "gt_boxes": 3910,
+      "precision": 0.9247075885674564,
+      "recall": 0.9189258312020461,
+      "f1": 0.9218076438963954,
+      "map50": 0.9543757601111187,
+      "map50_95": 0.6225979215175429
+    }
+  ]
+}

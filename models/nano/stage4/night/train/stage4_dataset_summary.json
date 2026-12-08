@@ -1,0 +1,346 @@
+{
+  "all": {
+    "images": 1150,
+    "positive": 963,
+    "background": 187,
+    "boxes": 2624,
+    "dimensions": {
+      "1920 × 1080": 450,
+      "320 × 240": 500,
+      "1280 × 1024": 200
+    },
+    "density": {
+      "1-3": 740,
+      "0": 187,
+      "4-10": 196,
+      "11+": 27
+    },
+    "heights": {
+      "<32": 196,
+      "32-96": 1131,
+      ">=96": 1297
+    },
+    "median_height_640": 94.947672,
+    "unique_images": 1150
+  },
+  "train": {
+    "images": 910,
+    "positive": 766,
+    "background": 144,
+    "boxes": 2057,
+    "dimensions": {
+      "1920 × 1080": 350,
+      "320 × 240": 400,
+      "1280 × 1024": 160
+    },
+    "density": {
+      "1-3": 588,
+      "0": 144,
+      "4-10": 159,
+      "11+": 19
+    },
+    "heights": {
+      "<32": 143,
+      "32-96": 881,
+      ">=96": 1033
+    },
+    "median_height_640": 96.28236,
+    "unique_images": 910
+  },
+  "val": {
+    "images": 240,
+    "positive": 197,
+    "background": 43,
+    "boxes": 567,
+    "dimensions": {
+      "1920 × 1080": 100,
+      "320 × 240": 100,
+      "1280 × 1024": 40
+    },
+    "density": {
+      "4-10": 37,
+      "0": 43,
+      "1-3": 152,
+      "11+": 8
+    },
+    "heights": {
+      "32-96": 250,
+      "<32": 53,
+      ">=96": 264
+    },
+    "median_height_640": 88.500224,
+    "unique_images": 240
+  },
+  "domains": {
+    "night": {
+      "all": {
+        "images": 700,
+        "positive": 688,
+        "background": 12,
+        "boxes": 1091,
+        "dimensions": {
+          "320 × 240": 500,
+          "1280 × 1024": 200
+        },
+        "density": {
+          "1-3": 642,
+          "0": 12,
+          "4-10": 46
+        },
+        "heights": {
+          ">=96": 974,
+          "32-96": 115,
+          "<32": 2
+        },
+        "median_height_640": 141.499904,
+        "unique_images": 700
+      },
+      "train": {
+        "images": 560,
+        "positive": 552,
+        "background": 8,
+        "boxes": 880,
+        "dimensions": {
+          "320 × 240": 400,
+          "1280 × 1024": 160
+        },
+        "density": {
+          "1-3": 511,
+          "0": 8,
+          "4-10": 41
+        },
+        "heights": {
+          ">=96": 779,
+          "32-96": 100,
+          "<32": 1
+        },
+        "median_height_640": 140.981856,
+        "unique_images": 560
+      },
+      "val": {
+        "images": 140,
+        "positive": 136,
+        "background": 4,
+        "boxes": 211,
+        "dimensions": {
+          "320 × 240": 100,
+          "1280 × 1024": 40
+        },
+        "density": {
+          "1-3": 131,
+          "0": 4,
+          "4-10": 5
+        },
+        "heights": {
+          ">=96": 195,
+          "32-96": 15,
+          "<32": 1
+        },
+        "median_height_640": 143.42208,
+        "unique_images": 140
+      }
+    },
+    "cctv": {
+      "all": {
+        "images": 450,
+        "positive": 275,
+        "background": 175,
+        "boxes": 1533,
+        "dimensions": {
+          "1920 × 1080": 450
+        },
+        "density": {
+          "1-3": 98,
+          "0": 175,
+          "4-10": 150,
+          "11+": 27
+        },
+        "heights": {
+          "<32": 194,
+          "32-96": 1016,
+          ">=96": 323
+        },
+        "median_height_640": 67.28508000000001,
+        "unique_images": 450
+      },
+      "train": {
+        "images": 350,
+        "positive": 214,
+        "background": 136,
+        "boxes": 1177,
+        "dimensions": {
+          "1920 × 1080": 350
+        },
+        "density": {
+          "1-3": 77,
+          "0": 136,
+          "4-10": 118,
+          "11+": 19
+        },
+        "heights": {
+          "<32": 142,
+          "32-96": 781,
+          ">=96": 254
+        },
+        "median_height_640": 68.3426016,
+        "unique_images": 350
+      },
+      "val": {
+        "images": 100,
+        "positive": 61,
+        "background": 39,
+        "boxes": 356,
+        "dimensions": {
+          "1920 × 1080": 100
+        },
+        "density": {
+          "4-10": 32,
+          "0": 39,
+          "1-3": 21,
+          "11+": 8
+        },
+        "heights": {
+          "32-96": 235,
+          "<32": 52,
+          ">=96": 69
+        },
+        "median_height_640": 64.54659240000001,
+        "unique_images": 100
+      }
+    }
+  },
+  "sources": {
+    "CCTV Đông La": {
+      "images": 450,
+      "positive": 275,
+      "background": 175,
+      "boxes": 1533,
+      "dimensions": {
+        "1920 × 1080": 450
+      },
+      "density": {
+        "1-3": 98,
+        "0": 175,
+        "4-10": 150,
+        "11+": 27
+      },
+      "heights": {
+        "<32": 194,
+        "32-96": 1016,
+        ">=96": 323
+      },
+      "median_height_640": 67.28508000000001,
+      "unique_images": 450
+    },
+    "factory_workshop": {
+      "images": 345,
+      "positive": 333,
+      "background": 12,
+      "boxes": 364,
+      "dimensions": {
+        "320 × 240": 345
+      },
+      "density": {
+        "1-3": 333,
+        "0": 12
+      },
+      "heights": {
+        ">=96": 350,
+        "32-96": 14
+      },
+      "median_height_640": 197.42784,
+      "unique_images": 345
+    },
+    "llvip_new": {
+      "images": 200,
+      "positive": 200,
+      "background": 0,
+      "boxes": 508,
+      "dimensions": {
+        "1280 × 1024": 200
+      },
+      "density": {
+        "4-10": 46,
+        "1-3": 154
+      },
+      "heights": {
+        ">=96": 413,
+        "32-96": 93,
+        "<32": 2
+      },
+      "median_height_640": 114.999808,
+      "unique_images": 200
+    },
+    "perimeter_yard": {
+      "images": 130,
+      "positive": 130,
+      "background": 0,
+      "boxes": 189,
+      "dimensions": {
+        "320 × 240": 130
+      },
+      "density": {
+        "1-3": 130
+      },
+      "heights": {
+        ">=96": 182,
+        "32-96": 7
+      },
+      "median_height_640": 216.52799999999996,
+      "unique_images": 130
+    },
+    "warehouse_storage": {
+      "images": 25,
+      "positive": 25,
+      "background": 0,
+      "boxes": 30,
+      "dimensions": {
+        "320 × 240": 25
+      },
+      "density": {
+        "1-3": 25
+      },
+      "heights": {
+        ">=96": 29,
+        "32-96": 1
+      },
+      "median_height_640": 176.01839999999999,
+      "unique_images": 25
+    }
+  },
+  "cameras": {
+    "khu-che-bien-1": 7,
+    "kho-do-kho-1": 12,
+    "so-che-rua": 66,
+    "hoang-mai-2": 63,
+    "chia-do-2": 21,
+    "phong-ct": 26,
+    "hoang-mai-1": 13,
+    "so-che-thit-3": 61,
+    "chia-do-1": 54,
+    "so-che-rau": 8,
+    "phop-lon": 9,
+    "phop-nhot2": 8,
+    "khu-che-bien-2": 13,
+    "sanh-vp-t1": 10,
+    "pavf3": 14,
+    "ppavg": 8,
+    "pavf1": 13,
+    "plab": 18,
+    "phai-san": 9,
+    "so-che-thit-2": 9,
+    "cam-sau-1": 8
+  },
+  "model_sha256": "c44452fce0a59683097aa9b0f01248c019430b1eda3364729c438e002375223c",
+  "completed_epochs": 50,
+  "best_epoch": 42,
+  "counts_verified_against_training_log": {
+    "train_images": 910,
+    "train_background": 144,
+    "val_images": 240,
+    "val_background": 43,
+    "val_boxes": 567
+  },
+  "golden_exact_image_hash_overlap": 0,
+  "reconstruction": "Night input downloaded from the current attached dataset. CCTV sampling reproduced from remote filename inventory with random seed 42 and matched against local source images and labels. Image, background and validation box counts match executed training log."
+}

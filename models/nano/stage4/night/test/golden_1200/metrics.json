@@ -1,0 +1,112 @@
+{
+  "model": "nano_stage4_night",
+  "weights": "models\\nano\\stage4\\night\\nano_stage4_night.pt",
+  "weights_sha256": "c44452fce0a59683097aa9b0f01248c019430b1eda3364729c438e002375223c",
+  "dataset": "dataset/universal_golden_test",
+  "dataset_fingerprint_sha256": "2593dc5cb12931e77361cc7a14e2a53d53b20d58eae3dc21ba98d2b9ffcd78f0",
+  "images": 1200,
+  "gt_boxes": 4980,
+  "settings": {
+    "imgsz": 640,
+    "confidence_for_ap": 0.001,
+    "nms_iou": 0.7,
+    "match_iou": 0.5,
+    "max_det": 300,
+    "augment": false,
+    "precision": "float32",
+    "device": "cpu",
+    "ultralytics": "8.4.210",
+    "ap_method": "Ultralytics ap_per_class 101-point",
+    "precision_recall_selection": "Ultralytics smoothed F1 optimum at IoU=0.50",
+    "additional_operating_point_confidence": 0.25
+  },
+  "groups": {
+    "all": {
+      "images": 1200,
+      "gt_boxes": 4980,
+      "tp": 4401,
+      "fp": 702,
+      "fn": 579,
+      "precision_025": 0.8624338624338624,
+      "recall_025": 0.8837349397590362,
+      "f1_025": 0.872954477833978,
+      "negative_images": 252,
+      "negative_images_with_fp": 40,
+      "map50": 0.9182516541927976,
+      "map50_95": 0.563705795596984
+    },
+    "night": {
+      "images": 250,
+      "gt_boxes": 587,
+      "tp": 476,
+      "fp": 71,
+      "fn": 111,
+      "precision_025": 0.870201096892139,
+      "recall_025": 0.8109028960817717,
+      "f1_025": 0.8395061728395061,
+      "negative_images": 0,
+      "negative_images_with_fp": 0,
+      "map50": 0.8617654597526392,
+      "map50_95": 0.4711876239739922
+    },
+    "dongla": {
+      "images": 400,
+      "gt_boxes": 3910,
+      "tp": 3554,
+      "fp": 438,
+      "fn": 356,
+      "precision_025": 0.8902805611222445,
+      "recall_025": 0.9089514066496164,
+      "f1_025": 0.8995191090863073,
+      "negative_images": 0,
+      "negative_images_with_fp": 0,
+      "map50": 0.9417998583576148,
+      "map50_95": 0.5882761876622716
+    },
+    "outdoor": {
+      "images": 300,
+      "gt_boxes": 481,
+      "tp": 370,
+      "fp": 142,
+      "fn": 111,
+      "precision_025": 0.72265625,
+      "recall_025": 0.7692307692307693,
+      "f1_025": 0.7452165156092648,
+      "negative_images": 3,
+      "negative_images_with_fp": 2,
+      "map50": 0.801959723345955,
+      "map50_95": 0.4998416624275988
+    },
+    "background": {
+      "images": 252,
+      "gt_boxes": 0,
+      "tp": 0,
+      "fp": 55,
+      "fn": 0,
+      "precision_025": 0.0,
+      "recall_025": 0.0,
+      "f1_025": 0.0,
+      "negative_images": 252,
+      "negative_images_with_fp": 40,
+      "map50": null,
+      "map50_95": null
+    }
+  },
+  "elapsed_seconds": 51.13,
+  "scope": "Rerun on the same corrected Golden revision. Native Ultralytics P/R at smoothed F1 optimum and native AP are primary. Conf 0.25 counts are additional.",
+  "metrics": {
+    "precision": 0.9093541860143128,
+    "recall": 0.8561402392159592,
+    "f1": 0.8819452491273474,
+    "map50": 0.9182516541927976,
+    "map50_95": 0.563705795596984
+  },
+  "export_evaluation_results": {
+    "metrics/precision(B)": 0.9093541860143128,
+    "metrics/recall(B)": 0.8561402392159592,
+    "metrics/mAP50(B)": 0.9182516541927976,
+    "metrics/mAP50-95(B)": 0.563705795596984,
+    "fitness": 0.563705795596984
+  },
+  "evaluated_on": "2026-12-02"
+}

@@ -1,0 +1,6 @@
+path: /kaggle/working/dataset_night_replay
+train: images/train
+val: images/val
+
+names:
+  0: person

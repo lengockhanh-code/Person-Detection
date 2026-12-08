@@ -1,0 +1,23 @@
+{
+  "id": "ldnghiu/train-person-nano-stage4-night",
+  "id_no": 148792560,
+  "title": "Train Person Nano Stage4 Night",
+  "code_file": "train_nano_stage4_night.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "ldnghiu/person-nano-night-700",
+    "ldnghiu/person-nano-stage3-full"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

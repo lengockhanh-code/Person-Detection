@@ -1,0 +1,23 @@
+{
+  "checkpoint_sha256": "c44452fce0a59683097aa9b0f01248c019430b1eda3364729c438e002375223c",
+  "training_epochs": 50,
+  "best_epoch": 42,
+  "freeze": null,
+  "optimizer_requested": "auto",
+  "optimizer_effective": "AdamW",
+  "learning_rate_requested": 0.0005,
+  "learning_rate_effective": 0.002,
+  "current_input_images": 1150,
+  "train_images": 910,
+  "val_images": 240,
+  "previous_training_metadata": "Archived in temporary backup; previous 24-epoch replay run does not describe this checkpoint.",
+  "label_revision": "2026-12-02",
+  "golden_exact_image_hash_overlap": 0,
+  "source_kernel": "ldnghiu/train-person-nano-stage4-night",
+  "remote_output_sha256": "c44452fce0a59683097aa9b0f01248c019430b1eda3364729c438e002375223c",
+  "local_weight_matches_remote_output": true,
+  "configured_epochs": 50,
+  "completed_epochs": 50,
+  "verification_date": "2026-12-02",
+  "notebook_synced_to_remote_source": true
+}

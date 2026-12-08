@@ -1,0 +1,27 @@
+# Local application state and credentials
+.cloud-attachments/
+.freebuff/
+.env
+.env.*
+**/*token*
+**/*credential*
+**/*secret*
+**/kaggle.json
+**/__pycache__/
+*.pyc
+~$*
+# Large datasets and local archives
+/dataset/*/
+/archives/
+/evaluation/
+/runs/
+/tmp_eval_dongla_all/
+*.zip
+*.cache
+*.log
+# Reproducible model outputs; retain checkpoints and compact metrics
+/models/**/*.jpg
+/models/**/*.png
+/models/**/predictions.json
+/models/**/training.log
+/reports/images/

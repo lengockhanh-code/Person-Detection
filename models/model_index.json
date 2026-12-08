@@ -1,0 +1,57 @@
+{
+  "models": [
+    {
+      "model": "nano_stage1",
+      "path": "models\\nano\\stage1",
+      "weight": "nano_stage1.pt",
+      "sha256": "6c53fd919b99d3c547f682c198e58887f030da202ccb7bbd9bedce435a3ffb6b"
+    },
+    {
+      "model": "nano_stage2",
+      "path": "models\\nano\\stage2",
+      "weight": "nano_stage2.pt",
+      "sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f"
+    },
+    {
+      "model": "nano_stage3_500",
+      "path": "models\\nano\\stage3\\500",
+      "weight": "nano_stage3_500.pt",
+      "sha256": "1786b9a44c2291cafba35fa9ba2f49f028901e89855e9fc5575d6864f7f2c71c"
+    },
+    {
+      "model": "nano_stage3_1000",
+      "path": "models\\nano\\stage3\\1000",
+      "weight": "nano_stage3_1000.pt",
+      "sha256": "ca6cb327eed3a269647fcb115fd463963c2e4aaab1949e252c35a0f9aa41ae0c"
+    },
+    {
+      "model": "large",
+      "path": "models\\large",
+      "weight": "large_best.pt",
+      "sha256": "ce90b78a363b023e3bf45ce4678b0240a10b1f03a2ee0ed480f45694882af9b7"
+    },
+    {
+      "model": "nano_stage3_3000",
+      "path": "models\\nano\\stage3\\3000",
+      "weight": "nano_stage3_3000.pt",
+      "sha256": "2819e54ed0d462ac91358fee53c99193ca5de240417948f8d5ef96743e034ff3"
+    },
+    {
+      "model": "nano_stage3_full",
+      "path": "models\\nano\\stage3\\full",
+      "weight": "nano_stage3_full.pt",
+      "sha256": "88ef7f76cd1fdab20ebad5e3535e55e76ef69b16f1457eb7968957d758d050ed"
+    },
+    {
+      "model": "nano_stage4_night",
+      "path": "models\\nano\\stage4\\night",
+      "weight": "nano_stage4_night.pt",
+      "sha256": "c44452fce0a59683097aa9b0f01248c019430b1eda3364729c438e002375223c",
+      "training_epochs": 50,
+      "best_epoch": 42
+    }
+  ],
+  "layout": "User-approved unified layout: one .pt + train/ + test/golden_1200/. Only one test per Nano model; obsolete golden_test_eval/ removed.",
+  "normalized_at": "2026-11-28",
+  "updated_at": "2026-12-02"
+}

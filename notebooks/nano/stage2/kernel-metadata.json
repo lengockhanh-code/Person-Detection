@@ -1,0 +1,21 @@
+{
+  "id": "ldnghiu/train-person-nano-vip-stage2-640",
+  "title": "Train Person Nano VIP Stage2 640",
+  "code_file": "train_nano_stage2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "ngytfd/person-camera-refine-cctv",
+    "ldnghiu/person-cctv-hardcases-stage2",
+    "ldnghiu/person-nano-40k-stage1-model"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

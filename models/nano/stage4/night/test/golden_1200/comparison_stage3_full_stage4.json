@@ -1,0 +1,58 @@
+{
+  "evaluated_on": "2026-12-02",
+  "dataset": "dataset/universal_golden_test",
+  "images": 1200,
+  "gt_boxes": 4980,
+  "dataset_fingerprint_sha256": "2593dc5cb12931e77361cc7a14e2a53d53b20d58eae3dc21ba98d2b9ffcd78f0",
+  "settings": {
+    "imgsz": 640,
+    "confidence_for_ap": 0.001,
+    "nms_iou": 0.7,
+    "match_iou": 0.5,
+    "max_det": 300,
+    "augment": false,
+    "precision": "float32",
+    "device": "cpu",
+    "ultralytics": "8.4.210",
+    "ap_method": "Ultralytics ap_per_class 101-point",
+    "precision_recall_selection": "Ultralytics smoothed F1 optimum at IoU=0.50",
+    "additional_operating_point_confidence": 0.25
+  },
+  "models": [
+    {
+      "model": "nano_stage3_full",
+      "precision": 0.9085737625193381,
+      "recall": 0.8261527380041765,
+      "f1": 0.8654052397972608,
+      "map50": 0.8807352517494329,
+      "map50_95": 0.5606026399606552,
+      "night_map50": 0.5397386592794307,
+      "night_map50_95": 0.269347054053324,
+      "dongla_map50": 0.9543757601111187,
+      "dongla_map50_95": 0.6225979215175429,
+      "outdoor_map50": 0.6860939151438,
+      "outdoor_map50_95": 0.4195588653646217
+    },
+    {
+      "model": "nano_stage4_night",
+      "precision": 0.9093541860143128,
+      "recall": 0.8561402392159592,
+      "f1": 0.8819452491273474,
+      "map50": 0.9182516541927976,
+      "map50_95": 0.563705795596984,
+      "night_map50": 0.8617654597526392,
+      "night_map50_95": 0.4711876239739922,
+      "dongla_map50": 0.9417998583576148,
+      "dongla_map50_95": 0.5882761876622716,
+      "outdoor_map50": 0.801959723345955,
+      "outdoor_map50_95": 0.4998416624275988
+    }
+  ],
+  "stage4_checkpoint_sha256": "c44452fce0a59683097aa9b0f01248c019430b1eda3364729c438e002375223c",
+  "stage4_matches_fresh_kaggle_download": true,
+  "stage4_training": {
+    "configured_epochs": 50,
+    "completed_epochs": 50,
+    "best_epoch": 42
+  }
+}

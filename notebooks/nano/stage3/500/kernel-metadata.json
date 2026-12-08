@@ -1,0 +1,23 @@
+{
+  "id": "ldnghiu/train-person-nano-stage3-500",
+  "id_no": 147793221,
+  "title": "Train Person Nano Stage3 500",
+  "code_file": "train_nano_stage3_500.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "ldnghiu/person-nano-stage3-500-dataset"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,1625 @@
+{
+  "l_baseline_test": {
+    "source_before_cleanup": "reports/model_evaluation/test/official_test_metrics.json",
+    "data": {
+      "split": "test",
+      "images": 2000,
+      "weights_sha256": "8da559196f10ee719bbe5e1a382fcd40c0e2006e888afa50145d13a4a27b636d",
+      "manifest_sha256": "1d9238bae24bc85d18d6a15375897b3ad41719b8009455d618ae760b712c64d3",
+      "mAP50": 0.821138439786774,
+      "mAP50_95": 0.5548489950079489,
+      "official_summary_precision": 0.8363334606832162,
+      "official_summary_recall": 0.7505135387488329,
+      "speed_ms": {
+        "preprocess": 1.235883448500033,
+        "inference": 71.18238463399979,
+        "loss": 0.0021658974990259594,
+        "postprocess": 0.8305122189980807
+      },
+      "results": {
+        "metrics/precision(B)": 0.8363334606832162,
+        "metrics/recall(B)": 0.7505135387488329,
+        "metrics/mAP50(B)": 0.821138439786774,
+        "metrics/mAP50-95(B)": 0.5548489950079489,
+        "fitness": 0.5548489950079489
+      },
+      "plots_directory": "/kaggle/working/person_model_evaluation/audit_8da559196f10/official_test_80a51635",
+      "note": "Official P/R summarize its own PR curve; deployment operating-point P/R are computed separately at the confidence fixed on validation."
+    }
+  },
+  "l_baseline_operating_point": {
+    "source_before_cleanup": "reports/model_evaluation/test/operating_point_metrics.json",
+    "data": {
+      "split": "test",
+      "images": 2000,
+      "ground_truth_persons": 5355,
+      "confidence_fixed_on_validation": 0.35,
+      "matching_iou": 0.5,
+      "diagnostic_box_pair_iou": [
+        0.1,
+        0.5
+      ],
+      "tp": 3964,
+      "fp": 704,
+      "fn": 1391,
+      "precision": 0.8491859468723222,
+      "recall": 0.7402427637721756,
+      "f1": 0.7909807442881372,
+      "localization_pairs": 222,
+      "duplicate_predictions": 56,
+      "confidence_limited_fn": 421,
+      "background_fp_candidates": 426,
+      "negative_images": 183,
+      "negative_images_with_detection": 11,
+      "negative_image_false_detection_rate": 0.060109289617486336,
+      "tp_iou_mean": 0.8481788765868428,
+      "tp_iou_median": 0.8801614941498938,
+      "tp_iou_below_075": 782,
+      "definitions": {
+        "FP": "Prediction unmatched at IoU 0.5; can be a wrong object, duplicate, localization error, or missing GT. Requires visual review.",
+        "FN": "GT unmatched at the fixed confidence and IoU 0.5; some have a low-score prediction or an imprecise box.",
+        "localization_pairs": "Residual one-to-one GT/pred pairs with 0.1 <= IoU < 0.5. They remain FP+FN in standard counts, and must not be added again.",
+        "negative_image_rate": "False detections per labelled negative still image, not camera false alarms/hour.",
+        "height_at_model_input": "Visible GT height after scaling the longer image side to imgsz; a proxy for object size, not physical distance."
+      },
+      "weak_recall_groups_min_30_gt": [
+        {
+          "axis": "height_at_model_input",
+          "group": "<16px",
+          "gt": 32,
+          "tp": 0,
+          "fn": 32,
+          "recall": 0.0
+        },
+        {
+          "axis": "height_at_model_input",
+          "group": "16-32px",
+          "gt": 274,
+          "tp": 61,
+          "fn": 213,
+          "recall": 0.22262773722627738
+        },
+        {
+          "axis": "height_at_model_input",
+          "group": "32-64px",
+          "gt": 652,
+          "tp": 274,
+          "fn": 378,
+          "recall": 0.42024539877300615
+        },
+        {
+          "axis": "people_in_image",
+          "group": ">=10",
+          "gt": 1320,
+          "tp": 715,
+          "fn": 605,
+          "recall": 0.5416666666666666
+        },
+        {
+          "axis": "height_at_model_input",
+          "group": "64-128px",
+          "gt": 889,
+          "tp": 570,
+          "fn": 319,
+          "recall": 0.641169853768279
+        },
+        {
+          "axis": "occlusion_source_tag",
+          "group": "not_tagged_occluded",
+          "gt": 2200,
+          "tp": 1588,
+          "fn": 612,
+          "recall": 0.7218181818181818
+        },
+        {
+          "axis": "people_in_image",
+          "group": "5-9",
+          "gt": 1401,
+          "tp": 1024,
+          "fn": 377,
+          "recall": 0.7309064953604568
+        },
+        {
+          "axis": "source",
+          "group": "OpenImages_MIAP",
+          "gt": 5340,
+          "tp": 3949,
+          "fn": 1391,
+          "recall": 0.7395131086142323
+        },
+        {
+          "axis": "time_source_tag",
+          "group": "unverified",
+          "gt": 5340,
+          "tp": 3949,
+          "fn": 1391,
+          "recall": 0.7395131086142323
+        },
+        {
+          "axis": "weather_source_tag",
+          "group": "unverified",
+          "gt": 5340,
+          "tp": 3949,
+          "fn": 1391,
+          "recall": 0.7395131086142323
+        },
+        {
+          "axis": "occlusion_source_tag",
+          "group": "occluded",
+          "gt": 3155,
+          "tp": 2376,
+          "fn": 779,
+          "recall": 0.7530903328050713
+        },
+        {
+          "axis": "people_in_image",
+          "group": "2-4",
+          "gt": 1815,
+          "tp": 1471,
+          "fn": 344,
+          "recall": 0.8104683195592286
+        }
+      ],
+      "weights_sha256": "8da559196f10ee719bbe5e1a382fcd40c0e2006e888afa50145d13a4a27b636d",
+      "manifest_sha256": "1d9238bae24bc85d18d6a15375897b3ad41719b8009455d618ae760b712c64d3",
+      "official_mAP50": 0.821138439786774,
+      "official_mAP50_95": 0.5548489950079489,
+      "prediction_minimum_confidence": 0.1,
+      "max_detections_per_image": 300,
+      "test_used_for_threshold_selection": false,
+      "scope": "Held-out still-image benchmark; source GT may contain mistakes. Production camera false alarms/hour are not measured.",
+      "inference_location": "Kaggle GPU; local operations only reproduce matching and render overlays from that prediction cache.",
+      "manual_selected_case_review": "pending",
+      "selected_test_images_visually_reviewed": 20,
+      "all_test_images_manually_reviewed": false,
+      "confirmed_source_problem_examples": [
+        "0404bea3ac7150ca",
+        "2124a2f7e1d17baa"
+      ],
+      "test_metrics_unchanged_after_visual_review": true
+    }
+  },
+  "l_camera_comparison": {
+    "source_before_cleanup": "reports/model_comparison_20261107/results/comparison.json",
+    "data": [
+      {
+        "split": "test",
+        "images": 2000,
+        "ground_truth_persons": 5355,
+        "confidence_fixed_on_validation": 0.35,
+        "matching_iou": 0.5,
+        "diagnostic_box_pair_iou": [
+          0.1,
+          0.5
+        ],
+        "tp": 3986,
+        "fp": 825,
+        "fn": 1369,
+        "precision": 0.8285179796300145,
+        "recall": 0.7443510737628385,
+        "f1": 0.7841825693488096,
+        "localization_pairs": 271,
+        "duplicate_predictions": 79,
+        "confidence_limited_fn": 439,
+        "background_fp_candidates": 475,
+        "negative_images": 183,
+        "negative_images_with_detection": 13,
+        "negative_image_false_detection_rate": 0.07103825136612021,
+        "tp_iou_mean": 0.8368320086615028,
+        "tp_iou_median": 0.8630884850541582,
+        "tp_iou_below_075": 830,
+        "definitions": {
+          "FP": "Prediction unmatched at IoU 0.5; can be a wrong object, duplicate, localization error, or missing GT. Requires visual review.",
+          "FN": "GT unmatched at the fixed confidence and IoU 0.5; some have a low-score prediction or an imprecise box.",
+          "localization_pairs": "Residual one-to-one GT/pred pairs with 0.1 <= IoU < 0.5. They remain FP+FN in standard counts, and must not be added again.",
+          "negative_image_rate": "False detections per labelled negative still image, not camera false alarms/hour.",
+          "height_at_model_input": "Visible GT height after scaling the longer image side to imgsz; a proxy for object size, not physical distance."
+        },
+        "weak_recall_groups_min_30_gt": [
+          {
+            "axis": "height_at_model_input",
+            "group": "16-32px",
+            "gt": 140,
+            "tp": 36,
+            "fn": 104,
+            "recall": 0.2571428571428571
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "32-64px",
+            "gt": 472,
+            "tp": 172,
+            "fn": 300,
+            "recall": 0.3644067796610169
+          },
+          {
+            "axis": "people_in_image",
+            "group": ">=10",
+            "gt": 1320,
+            "tp": 759,
+            "fn": 561,
+            "recall": 0.575
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "64-128px",
+            "gt": 833,
+            "tp": 487,
+            "fn": 346,
+            "recall": 0.5846338535414166
+          },
+          {
+            "axis": "people_in_image",
+            "group": "5-9",
+            "gt": 1401,
+            "tp": 1032,
+            "fn": 369,
+            "recall": 0.7366167023554604
+          },
+          {
+            "axis": "source",
+            "group": "OpenImages_MIAP",
+            "gt": 5340,
+            "tp": 3971,
+            "fn": 1369,
+            "recall": 0.7436329588014982
+          },
+          {
+            "axis": "time_source_tag",
+            "group": "unverified",
+            "gt": 5340,
+            "tp": 3971,
+            "fn": 1369,
+            "recall": 0.7436329588014982
+          },
+          {
+            "axis": "weather_source_tag",
+            "group": "unverified",
+            "gt": 5340,
+            "tp": 3971,
+            "fn": 1369,
+            "recall": 0.7436329588014982
+          },
+          {
+            "axis": "occlusion_source_tag",
+            "group": "not_tagged_occluded",
+            "gt": 5355,
+            "tp": 3986,
+            "fn": 1369,
+            "recall": 0.7443510737628385
+          },
+          {
+            "axis": "people_in_image",
+            "group": "2-4",
+            "gt": 1815,
+            "tp": 1456,
+            "fn": 359,
+            "recall": 0.8022038567493113
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": ">=128px",
+            "gt": 3901,
+            "tp": 3291,
+            "fn": 610,
+            "recall": 0.8436298385029479
+          },
+          {
+            "axis": "people_in_image",
+            "group": "1",
+            "gt": 819,
+            "tp": 739,
+            "fn": 80,
+            "recall": 0.9023199023199023
+          }
+        ],
+        "model": "baseline",
+        "dataset": "original",
+        "mAP50": 0.821975915923679,
+        "mAP50_95": 0.5307574000134112,
+        "speed_ms": {
+          "preprocess": 2.2841326434993903,
+          "inference": 140.68160669849965,
+          "loss": 0.0022958430008088726,
+          "postprocess": 0.8660025439999686
+        }
+      },
+      {
+        "split": "test",
+        "images": 1009,
+        "ground_truth_persons": 16180,
+        "confidence_fixed_on_validation": 0.35,
+        "matching_iou": 0.5,
+        "diagnostic_box_pair_iou": [
+          0.1,
+          0.5
+        ],
+        "tp": 9282,
+        "fp": 608,
+        "fn": 6898,
+        "precision": 0.9385237613751264,
+        "recall": 0.5736711990111248,
+        "f1": 0.7120828538550057,
+        "localization_pairs": 347,
+        "duplicate_predictions": 35,
+        "confidence_limited_fn": 2062,
+        "background_fp_candidates": 226,
+        "negative_image_false_detection_rate": null,
+        "tp_iou_mean": 0.8345604561946174,
+        "tp_iou_median": 0.864313610768296,
+        "tp_iou_below_075": 1952,
+        "definitions": {
+          "FP": "Prediction unmatched at IoU 0.5; can be a wrong object, duplicate, localization error, or missing GT. Requires visual review.",
+          "FN": "GT unmatched at the fixed confidence and IoU 0.5; some have a low-score prediction or an imprecise box.",
+          "localization_pairs": "Residual one-to-one GT/pred pairs with 0.1 <= IoU < 0.5. They remain FP+FN in standard counts, and must not be added again.",
+          "negative_image_rate": "False detections per labelled negative still image, not camera false alarms/hour.",
+          "height_at_model_input": "Visible GT height after scaling the longer image side to imgsz; a proxy for object size, not physical distance."
+        },
+        "weak_recall_groups_min_30_gt": [
+          {
+            "axis": "height_at_model_input",
+            "group": "<16px",
+            "gt": 204,
+            "tp": 0,
+            "fn": 204,
+            "recall": 0.0
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "16-32px",
+            "gt": 1043,
+            "tp": 32,
+            "fn": 1011,
+            "recall": 0.030680728667305847
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "32-64px",
+            "gt": 4341,
+            "tp": 1341,
+            "fn": 3000,
+            "recall": 0.308914996544575
+          },
+          {
+            "axis": "people_in_image",
+            "group": ">=10",
+            "gt": 15400,
+            "tp": 8745,
+            "fn": 6655,
+            "recall": 0.5678571428571428
+          },
+          {
+            "axis": "occlusion_source_tag",
+            "group": "not_tagged_occluded",
+            "gt": 16180,
+            "tp": 9282,
+            "fn": 6898,
+            "recall": 0.5736711990111248
+          },
+          {
+            "axis": "source",
+            "group": "PersonPath22",
+            "gt": 16180,
+            "tp": 9282,
+            "fn": 6898,
+            "recall": 0.5736711990111248
+          },
+          {
+            "axis": "time_source_tag",
+            "group": "unverified",
+            "gt": 16180,
+            "tp": 9282,
+            "fn": 6898,
+            "recall": 0.5736711990111248
+          },
+          {
+            "axis": "weather_source_tag",
+            "group": "unverified",
+            "gt": 16180,
+            "tp": 9282,
+            "fn": 6898,
+            "recall": 0.5736711990111248
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "64-128px",
+            "gt": 4070,
+            "tp": 2467,
+            "fn": 1603,
+            "recall": 0.6061425061425061
+          },
+          {
+            "axis": "people_in_image",
+            "group": "5-9",
+            "gt": 727,
+            "tp": 496,
+            "fn": 231,
+            "recall": 0.6822558459422283
+          },
+          {
+            "axis": "people_in_image",
+            "group": "2-4",
+            "gt": 50,
+            "tp": 40,
+            "fn": 10,
+            "recall": 0.8
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": ">=128px",
+            "gt": 6522,
+            "tp": 5442,
+            "fn": 1080,
+            "recall": 0.8344066237350506
+          }
+        ],
+        "model": "baseline",
+        "dataset": "hard_camera",
+        "mAP50": 0.7609346264358869,
+        "mAP50_95": 0.47042267210723665,
+        "speed_ms": {
+          "preprocess": 1.8172629623403473,
+          "inference": 110.68335145391423,
+          "loss": 0.00207211694841134,
+          "postprocess": 0.9252703785911048
+        }
+      },
+      {
+        "split": "test",
+        "images": 2000,
+        "ground_truth_persons": 5355,
+        "confidence_fixed_on_validation": 0.35,
+        "matching_iou": 0.5,
+        "diagnostic_box_pair_iou": [
+          0.1,
+          0.5
+        ],
+        "tp": 3794,
+        "fp": 858,
+        "fn": 1561,
+        "precision": 0.8155631986242476,
+        "recall": 0.7084967320261438,
+        "f1": 0.7582692115519137,
+        "localization_pairs": 292,
+        "duplicate_predictions": 75,
+        "confidence_limited_fn": 446,
+        "background_fp_candidates": 491,
+        "negative_images": 183,
+        "negative_images_with_detection": 9,
+        "negative_image_false_detection_rate": 0.04918032786885246,
+        "tp_iou_mean": 0.834838975175159,
+        "tp_iou_median": 0.8658515978433174,
+        "tp_iou_below_075": 824,
+        "definitions": {
+          "FP": "Prediction unmatched at IoU 0.5; can be a wrong object, duplicate, localization error, or missing GT. Requires visual review.",
+          "FN": "GT unmatched at the fixed confidence and IoU 0.5; some have a low-score prediction or an imprecise box.",
+          "localization_pairs": "Residual one-to-one GT/pred pairs with 0.1 <= IoU < 0.5. They remain FP+FN in standard counts, and must not be added again.",
+          "negative_image_rate": "False detections per labelled negative still image, not camera false alarms/hour.",
+          "height_at_model_input": "Visible GT height after scaling the longer image side to imgsz; a proxy for object size, not physical distance."
+        },
+        "weak_recall_groups_min_30_gt": [
+          {
+            "axis": "height_at_model_input",
+            "group": "16-32px",
+            "gt": 140,
+            "tp": 33,
+            "fn": 107,
+            "recall": 0.2357142857142857
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "32-64px",
+            "gt": 472,
+            "tp": 159,
+            "fn": 313,
+            "recall": 0.336864406779661
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "64-128px",
+            "gt": 833,
+            "tp": 448,
+            "fn": 385,
+            "recall": 0.5378151260504201
+          },
+          {
+            "axis": "people_in_image",
+            "group": ">=10",
+            "gt": 1320,
+            "tp": 743,
+            "fn": 577,
+            "recall": 0.5628787878787879
+          },
+          {
+            "axis": "people_in_image",
+            "group": "5-9",
+            "gt": 1401,
+            "tp": 985,
+            "fn": 416,
+            "recall": 0.7030692362598144
+          },
+          {
+            "axis": "source",
+            "group": "OpenImages_MIAP",
+            "gt": 5340,
+            "tp": 3780,
+            "fn": 1560,
+            "recall": 0.7078651685393258
+          },
+          {
+            "axis": "time_source_tag",
+            "group": "unverified",
+            "gt": 5340,
+            "tp": 3780,
+            "fn": 1560,
+            "recall": 0.7078651685393258
+          },
+          {
+            "axis": "weather_source_tag",
+            "group": "unverified",
+            "gt": 5340,
+            "tp": 3780,
+            "fn": 1560,
+            "recall": 0.7078651685393258
+          },
+          {
+            "axis": "occlusion_source_tag",
+            "group": "not_tagged_occluded",
+            "gt": 5355,
+            "tp": 3794,
+            "fn": 1561,
+            "recall": 0.7084967320261438
+          },
+          {
+            "axis": "people_in_image",
+            "group": "2-4",
+            "gt": 1815,
+            "tp": 1366,
+            "fn": 449,
+            "recall": 0.7526170798898072
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": ">=128px",
+            "gt": 3901,
+            "tp": 3154,
+            "fn": 747,
+            "recall": 0.8085106382978723
+          },
+          {
+            "axis": "people_in_image",
+            "group": "1",
+            "gt": 819,
+            "tp": 700,
+            "fn": 119,
+            "recall": 0.8547008547008547
+          }
+        ],
+        "model": "finetuned",
+        "dataset": "original",
+        "mAP50": 0.7827864124663568,
+        "mAP50_95": 0.5072456791683555,
+        "speed_ms": {
+          "preprocess": 2.379555006999908,
+          "inference": 144.9427214459996,
+          "loss": 0.0022541209979181076,
+          "postprocess": 0.8576763865003159
+        }
+      },
+      {
+        "split": "test",
+        "images": 1009,
+        "ground_truth_persons": 16180,
+        "confidence_fixed_on_validation": 0.35,
+        "matching_iou": 0.5,
+        "diagnostic_box_pair_iou": [
+          0.1,
+          0.5
+        ],
+        "tp": 11136,
+        "fp": 1389,
+        "fn": 5044,
+        "precision": 0.8891017964071857,
+        "recall": 0.6882571075401731,
+        "f1": 0.7758927016199269,
+        "localization_pairs": 660,
+        "duplicate_predictions": 99,
+        "confidence_limited_fn": 1725,
+        "background_fp_candidates": 630,
+        "negative_image_false_detection_rate": null,
+        "tp_iou_mean": 0.8430942067331298,
+        "tp_iou_median": 0.8779431988202042,
+        "tp_iou_below_075": 2098,
+        "definitions": {
+          "FP": "Prediction unmatched at IoU 0.5; can be a wrong object, duplicate, localization error, or missing GT. Requires visual review.",
+          "FN": "GT unmatched at the fixed confidence and IoU 0.5; some have a low-score prediction or an imprecise box.",
+          "localization_pairs": "Residual one-to-one GT/pred pairs with 0.1 <= IoU < 0.5. They remain FP+FN in standard counts, and must not be added again.",
+          "negative_image_rate": "False detections per labelled negative still image, not camera false alarms/hour.",
+          "height_at_model_input": "Visible GT height after scaling the longer image side to imgsz; a proxy for object size, not physical distance."
+        },
+        "weak_recall_groups_min_30_gt": [
+          {
+            "axis": "height_at_model_input",
+            "group": "<16px",
+            "gt": 204,
+            "tp": 6,
+            "fn": 198,
+            "recall": 0.029411764705882353
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "16-32px",
+            "gt": 1043,
+            "tp": 301,
+            "fn": 742,
+            "recall": 0.28859060402684567
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "32-64px",
+            "gt": 4341,
+            "tp": 2246,
+            "fn": 2095,
+            "recall": 0.5173923059202948
+          },
+          {
+            "axis": "people_in_image",
+            "group": ">=10",
+            "gt": 15400,
+            "tp": 10546,
+            "fn": 4854,
+            "recall": 0.6848051948051948
+          },
+          {
+            "axis": "occlusion_source_tag",
+            "group": "not_tagged_occluded",
+            "gt": 16180,
+            "tp": 11136,
+            "fn": 5044,
+            "recall": 0.6882571075401731
+          },
+          {
+            "axis": "source",
+            "group": "PersonPath22",
+            "gt": 16180,
+            "tp": 11136,
+            "fn": 5044,
+            "recall": 0.6882571075401731
+          },
+          {
+            "axis": "time_source_tag",
+            "group": "unverified",
+            "gt": 16180,
+            "tp": 11136,
+            "fn": 5044,
+            "recall": 0.6882571075401731
+          },
+          {
+            "axis": "weather_source_tag",
+            "group": "unverified",
+            "gt": 16180,
+            "tp": 11136,
+            "fn": 5044,
+            "recall": 0.6882571075401731
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": "64-128px",
+            "gt": 4070,
+            "tp": 2947,
+            "fn": 1123,
+            "recall": 0.7240786240786241
+          },
+          {
+            "axis": "people_in_image",
+            "group": "5-9",
+            "gt": 727,
+            "tp": 549,
+            "fn": 178,
+            "recall": 0.7551581843191196
+          },
+          {
+            "axis": "people_in_image",
+            "group": "2-4",
+            "gt": 50,
+            "tp": 41,
+            "fn": 9,
+            "recall": 0.82
+          },
+          {
+            "axis": "height_at_model_input",
+            "group": ">=128px",
+            "gt": 6522,
+            "tp": 5636,
+            "fn": 886,
+            "recall": 0.8641521005826434
+          }
+        ],
+        "model": "finetuned",
+        "dataset": "hard_camera",
+        "mAP50": 0.8170436480922053,
+        "mAP50_95": 0.5373331721032153,
+        "speed_ms": {
+          "preprocess": 1.912347066403359,
+          "inference": 110.45913154013735,
+          "loss": 0.0020002081320017423,
+          "postprocess": 0.9568226124871781
+        }
+      }
+    ]
+  },
+  "l_checkpoint_metadata": {
+    "source_before_cleanup": "archives/presentation_sources/model_evidence.json",
+    "data": {
+      "L_base": {
+        "path": "models\\trained\\person_yolo26l_best.pt",
+        "bytes": 53011685,
+        "date": "2026-11-05T12:46:45.774264+00:00",
+        "version": "8.4.202",
+        "epoch": -1,
+        "params": 26177886,
+        "args": {
+          "model": "/kaggle/working/person_training/weights/yolo26l.pt",
+          "data": "/kaggle/working/person_training/handoff/data.yaml",
+          "epochs": 45,
+          "imgsz": 960,
+          "batch": 8,
+          "optimizer": "MuSGD",
+          "lr0": 0.01,
+          "cos_lr": false,
+          "box": 7.5,
+          "cls": 0.5,
+          "mosaic": 0.35,
+          "mixup": 0.0,
+          "freeze": null
+        },
+        "metrics": {
+          "metrics/precision(B)": 0.86651,
+          "metrics/recall(B)": 0.75341,
+          "metrics/mAP50(B)": 0.83583,
+          "metrics/mAP50-95(B)": 0.5583,
+          "val/box_loss": 1.16723,
+          "val/cls_loss": 0.86808,
+          "val/l1_loss": 0.01369,
+          "fitness": 0.5583
+        }
+      },
+      "L_hard10k": {
+        "path": "models\\trained\\ngytfd_yolov2\\best.pt",
+        "bytes": 53062629,
+        "date": "2026-11-07T02:31:11.118155+00:00",
+        "version": "8.4.203",
+        "epoch": -1,
+        "params": 26177886,
+        "args": {
+          "model": "/kaggle/working/person_training/weights/person_yolo26l_best.pt",
+          "data": "/kaggle/working/person_training/handoff/data.yaml",
+          "epochs": 31,
+          "imgsz": 1280,
+          "batch": 4,
+          "optimizer": "AdamW",
+          "lr0": 0.0005,
+          "cos_lr": false,
+          "box": 7.5,
+          "cls": 0.5,
+          "mosaic": 0.2,
+          "mixup": 0.0,
+          "freeze": null
+        },
+        "metrics": {
+          "metrics/precision(B)": 0.86534,
+          "metrics/recall(B)": 0.70337,
+          "metrics/mAP50(B)": 0.79631,
+          "metrics/mAP50-95(B)": 0.5203,
+          "val/box_loss": 1.29022,
+          "val/cls_loss": 1.01885,
+          "val/l1_loss": 0.01413,
+          "fitness": 0.5203
+        }
+      },
+      "L_40k": {
+        "path": "_dataset_work\\upload_best_model\\person40k_best.pt",
+        "bytes": 52999269,
+        "date": "2026-11-09T07:58:57.660689+00:00",
+        "version": "8.4.203",
+        "epoch": -1,
+        "params": 26177886,
+        "args": {
+          "model": "/kaggle/working/camera40k/handoff/person40k_main_960_v1/resume/last.pt",
+          "data": "/kaggle/working/camera40k/handoff/person40k_main_960_v1/data.yaml",
+          "epochs": 40,
+          "imgsz": 960,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "lr0": 0.0001,
+          "cos_lr": true,
+          "box": 7.5,
+          "cls": 0.5,
+          "mosaic": 0.1,
+          "mixup": 0.0,
+          "freeze": null
+        },
+        "metrics": {
+          "metrics/precision(B)": 0.85318,
+          "metrics/recall(B)": 0.6982,
+          "metrics/mAP50(B)": 0.78612,
+          "metrics/mAP50-95(B)": 0.50678,
+          "val/box_loss": 1.25076,
+          "val/cls_loss": 0.8903,
+          "val/l1_loss": 0.01067,
+          "fitness": 0.50678
+        }
+      },
+      "L_refine1": {
+        "path": "models\\refined_cctv_10epochs\\person_camera_refine_10epochs_best.pt",
+        "bytes": 53005093,
+        "date": "2026-11-10T03:07:14.840191+00:00",
+        "version": "8.4.203",
+        "epoch": -1,
+        "params": 26177886,
+        "args": {
+          "model": "/kaggle/input/datasets/ldnghiu/person40k-best-model/person40k_best.pt",
+          "data": "/kaggle/working/dataset/data.yaml",
+          "epochs": 10,
+          "imgsz": 960,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "lr0": 0.002,
+          "cos_lr": true,
+          "box": 7.5,
+          "cls": 0.5,
+          "mosaic": 0.0,
+          "mixup": 0.0,
+          "freeze": null
+        },
+        "metrics": {
+          "metrics/precision(B)": 0.91524,
+          "metrics/recall(B)": 0.75554,
+          "metrics/mAP50(B)": 0.84603,
+          "metrics/mAP50-95(B)": 0.57336,
+          "val/box_loss": 1.13685,
+          "val/cls_loss": 0.83617,
+          "val/l1_loss": 0.01227,
+          "fitness": 0.57336
+        }
+      },
+      "L_refine2": {
+        "path": "models\\refined_cctv_stage2\\person_camera_refine_stage2_best.pt",
+        "bytes": 53005157,
+        "date": "2026-11-10T07:52:36.591756+00:00",
+        "version": "8.4.203",
+        "epoch": -1,
+        "params": 26177886,
+        "args": {
+          "model": "/kaggle/input/datasets/ldnghiu/person-refined-cctv-best-model/person_camera_refine_10epochs_best.pt",
+          "data": "/kaggle/working/dataset/data.yaml",
+          "epochs": 10,
+          "imgsz": 960,
+          "batch": 8,
+          "optimizer": "AdamW",
+          "lr0": 0.002,
+          "cos_lr": true,
+          "box": 7.5,
+          "cls": 0.5,
+          "mosaic": 0.0,
+          "mixup": 0.0,
+          "freeze": null
+        },
+        "metrics": {
+          "metrics/precision(B)": 0.91335,
+          "metrics/recall(B)": 0.76476,
+          "metrics/mAP50(B)": 0.85442,
+          "metrics/mAP50-95(B)": 0.58391,
+          "val/box_loss": 1.13532,
+          "val/cls_loss": 0.78791,
+          "val/l1_loss": 0.0126,
+          "fitness": 0.58391
+        }
+      },
+      "L_highrecall": {
+        "path": "models\\high_recall_1280\\person_camera_high_recall_v2_best.pt",
+        "bytes": 53061221,
+        "date": "2026-11-11T06:35:49.343195+00:00",
+        "version": "8.4.210",
+        "epoch": -1,
+        "params": 26177886,
+        "args": {
+          "model": "/kaggle/input/datasets/ldnghiu/person-refined-stage2-best-model/person_camera_refine_stage2_best.pt",
+          "data": "/kaggle/working/camera_cctv/data.yaml",
+          "epochs": 20,
+          "imgsz": 1280,
+          "batch": 4,
+          "optimizer": "AdamW",
+          "lr0": 0.002,
+          "cos_lr": false,
+          "box": 8.0,
+          "cls": 0.3,
+          "mosaic": 0.0,
+          "mixup": 0.0,
+          "freeze": null
+        },
+        "metrics": {
+          "metrics/precision(B)": 0.92072,
+          "metrics/recall(B)": 0.77675,
+          "metrics/mAP50(B)": 0.86715,
+          "metrics/mAP50-95(B)": 0.58686,
+          "val/box_loss": 1.2682,
+          "val/cls_loss": 0.51684,
+          "val/l1_loss": 0.01401,
+          "fitness": 0.58686
+        }
+      }
+    }
+  },
+  "nano_comparison": {
+    "source_before_cleanup": "reports/nano_stage2_evaluation/comparison.json",
+    "data": {
+      "stage1_clean_test": {
+        "images": 3827,
+        "gt": 22873,
+        "operating_points": {
+          "0.15": {
+            "tp": 15524,
+            "fp": 7812,
+            "fn": 7349,
+            "precision": 0.6652382584847446,
+            "recall": 0.6787041489966336,
+            "negative_images": 132,
+            "negative_images_with_fp": 17
+          },
+          "0.25": {
+            "tp": 14304,
+            "fp": 3379,
+            "fn": 8569,
+            "precision": 0.8089125148447661,
+            "recall": 0.6253661522318891,
+            "negative_images": 132,
+            "negative_images_with_fp": 10
+          }
+        },
+        "model": "D:\\Person Detection Model\\models\\nano_40k_stage1\\person_yolo26n_40k_stage1_best.pt",
+        "weight_bytes": 5432517,
+        "weights_sha256": "6c53fd919b99d3c547f682c198e58887f030da202ccb7bbd9bedce435a3ffb6b",
+        "data": "D:\\Person Detection Model\\reports\\nano_stage2_evaluation\\clean_test.yaml",
+        "split": "test",
+        "imgsz": 640,
+        "ultralytics": "8.4.210",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "metrics": {
+          "metrics/precision(B)": 0.8363980443487398,
+          "metrics/recall(B)": 0.6114632973374722,
+          "metrics/mAP50(B)": 0.7194993765739561,
+          "metrics/mAP50-95(B)": 0.4365011792350214,
+          "fitness": 0.4365011792350214
+        },
+        "speed_ms": {
+          "preprocess": 1.8112589495690035,
+          "inference": 45.63108910373455,
+          "loss": 0.0002364776584702508,
+          "postprocess": 1.2358711523417831
+        },
+        "matching": "Single-class, IoU >= 0.5, greedy descending IoU, one-to-one; confidence fixed at 0.15/0.25.",
+        "scope": "Static labelled images. P/R in metrics uses library-selected F1 point; operating_points uses fixed confidence. No camera-hour FP claim."
+      },
+      "stage2_clean_test": {
+        "images": 3827,
+        "gt": 22873,
+        "operating_points": {
+          "0.15": {
+            "tp": 16872,
+            "fp": 9853,
+            "fn": 6001,
+            "precision": 0.6313189897100093,
+            "recall": 0.7376382634547283,
+            "negative_images": 132,
+            "negative_images_with_fp": 6
+          },
+          "0.25": {
+            "tp": 15675,
+            "fp": 4530,
+            "fn": 7198,
+            "precision": 0.7757980697847068,
+            "recall": 0.6853058190880077,
+            "negative_images": 132,
+            "negative_images_with_fp": 3
+          }
+        },
+        "model": "D:\\Person Detection Model\\models\\nano_vip_stage2\\person_yolo26n_vip_vms_best.pt",
+        "weight_bytes": 5452613,
+        "weights_sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f",
+        "data": "D:\\Person Detection Model\\reports\\nano_stage2_evaluation\\clean_test.yaml",
+        "split": "test",
+        "imgsz": 640,
+        "ultralytics": "8.4.210",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "metrics": {
+          "metrics/precision(B)": 0.826613816538537,
+          "metrics/recall(B)": 0.6570629126043807,
+          "metrics/mAP50(B)": 0.7511008900753757,
+          "metrics/mAP50-95(B)": 0.4386412302757602,
+          "fitness": 0.4386412302757602
+        },
+        "speed_ms": {
+          "preprocess": 1.6115987980125177,
+          "inference": 46.953585576166766,
+          "loss": 0.00025698981069553783,
+          "postprocess": 1.25654828848113
+        },
+        "matching": "Single-class, IoU >= 0.5, greedy descending IoU, one-to-one; confidence fixed at 0.15/0.25.",
+        "scope": "Static labelled images. P/R in metrics uses library-selected F1 point; operating_points uses fixed confidence. No camera-hour FP claim."
+      },
+      "stage1_cctv_val": {
+        "images": 702,
+        "gt": 2503,
+        "operating_points": {
+          "0.15": {
+            "tp": 1948,
+            "fp": 1280,
+            "fn": 555,
+            "precision": 0.6034696406443618,
+            "recall": 0.7782660807031562,
+            "negative_images": 293,
+            "negative_images_with_fp": 89
+          },
+          "0.25": {
+            "tp": 1846,
+            "fp": 636,
+            "fn": 657,
+            "precision": 0.7437550362610797,
+            "recall": 0.7375149820215741,
+            "negative_images": 293,
+            "negative_images_with_fp": 31
+          }
+        },
+        "model": "D:\\Person Detection Model\\models\\nano_40k_stage1\\person_yolo26n_40k_stage1_best.pt",
+        "weight_bytes": 5432517,
+        "weights_sha256": "6c53fd919b99d3c547f682c198e58887f030da202ccb7bbd9bedce435a3ffb6b",
+        "data": "D:\\Person Detection Model\\reports\\nano_stage2_evaluation\\stage2_val_local.yaml",
+        "split": "val",
+        "imgsz": 640,
+        "ultralytics": "8.4.210",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "metrics": {
+          "metrics/precision(B)": 0.8449900806827244,
+          "metrics/recall(B)": 0.6860279952880067,
+          "metrics/mAP50(B)": 0.7832213358357241,
+          "metrics/mAP50-95(B)": 0.4985233742705413,
+          "fitness": 0.4985233742705413
+        },
+        "speed_ms": {
+          "preprocess": 1.609937037040868,
+          "inference": 59.797938176646824,
+          "loss": 0.0002535612461192963,
+          "postprocess": 2.4490623931668756
+        },
+        "matching": "Single-class, IoU >= 0.5, greedy descending IoU, one-to-one; confidence fixed at 0.15/0.25.",
+        "scope": "Static labelled images. P/R in metrics uses library-selected F1 point; operating_points uses fixed confidence. No camera-hour FP claim."
+      },
+      "stage2_cctv_val": {
+        "images": 702,
+        "gt": 2503,
+        "operating_points": {
+          "0.15": {
+            "tp": 2115,
+            "fp": 839,
+            "fn": 388,
+            "precision": 0.7159783344617467,
+            "recall": 0.8449860167798642,
+            "negative_images": 293,
+            "negative_images_with_fp": 15
+          },
+          "0.25": {
+            "tp": 2028,
+            "fp": 398,
+            "fn": 475,
+            "precision": 0.8359439406430338,
+            "recall": 0.8102277267279265,
+            "negative_images": 293,
+            "negative_images_with_fp": 7
+          }
+        },
+        "model": "D:\\Person Detection Model\\models\\nano_vip_stage2\\person_yolo26n_vip_vms_best.pt",
+        "weight_bytes": 5452613,
+        "weights_sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f",
+        "data": "D:\\Person Detection Model\\reports\\nano_stage2_evaluation\\stage2_val_local.yaml",
+        "split": "val",
+        "imgsz": 640,
+        "ultralytics": "8.4.210",
+        "torch": "2.14.1+cpu",
+        "device": "cpu",
+        "metrics": {
+          "metrics/precision(B)": 0.9009995632145567,
+          "metrics/recall(B)": 0.7730723132241311,
+          "metrics/mAP50(B)": 0.8675258824400315,
+          "metrics/mAP50-95(B)": 0.5657522230749119,
+          "fitness": 0.5657522230749119
+        },
+        "speed_ms": {
+          "preprocess": 1.8822893162306973,
+          "inference": 63.15833518518544,
+          "loss": 0.00024515669886172056,
+          "postprocess": 1.9396367521646123
+        },
+        "matching": "Single-class, IoU >= 0.5, greedy descending IoU, one-to-one; confidence fixed at 0.15/0.25.",
+        "scope": "Static labelled images. P/R in metrics uses library-selected F1 point; operating_points uses fixed confidence. No camera-hour FP claim."
+      }
+    }
+  },
+  "nano_difficult_groups": {
+    "source_before_cleanup": "reports/nano_stage2_evaluation/clean_proxy_groups.json",
+    "data": {
+      "stage1_clean_test": {
+        "small_at_640": {
+          "images": 291,
+          "tp": 1116,
+          "fn": 868,
+          "recall": 0.5625
+        },
+        "occluded": {
+          "images": 1264,
+          "tp": 3066,
+          "fn": 1212,
+          "recall": 0.7166900420757363
+        }
+      },
+      "stage2_clean_test": {
+        "small_at_640": {
+          "images": 291,
+          "tp": 986,
+          "fn": 998,
+          "recall": 0.4969758064516129
+        },
+        "occluded": {
+          "images": 1264,
+          "tp": 2763,
+          "fn": 1515,
+          "recall": 0.6458625525946704
+        }
+      }
+    }
+  },
+  "nano_dataset_audit": {
+    "source_before_cleanup": "reports/nano_stage2_evaluation/dataset_audit.json",
+    "data": {
+      "conservative_clean_test_images": 3827,
+      "excluded_test_images": 154,
+      "splits": {
+        "train": {
+          "images": 3978,
+          "empty_labels": 1713,
+          "empty_label_ratio": 0.4306184012066365
+        },
+        "val": {
+          "images": 702,
+          "empty_labels": 293,
+          "empty_label_ratio": 0.41737891737891736
+        }
+      },
+      "cctv_validation_scope": "Actual Stage 2 random-image validation split mirrored to local sources; temporal/camera independence not established."
+    }
+  },
+  "nano_source_overlap": {
+    "source_before_cleanup": "reports/nano_stage2_evaluation/source_overlap.json",
+    "data": {
+      "local_stage2_source_images": 4680,
+      "unique_hashes": 4668,
+      "40k_test_exact_image_overlaps_with_stage2_sources": 154,
+      "overlap_ids": [
+        "person_dataset_0ec002d432560064",
+        "person_dataset_557cc243aabed6b4",
+        "person_dataset_a024025f77fb8643",
+        "person_dataset_f6199f9633be7c5d",
+        "person_dataset_01fa0e46ed41783e",
+        "person_dataset_05b06c481952d6d2",
+        "person_dataset_11906f971e8ac49a",
+        "person_dataset_2179db1a79b10502",
+        "person_dataset_28db05e5435a614f",
+        "person_dataset_29dfbea01323a4bd",
+        "person_dataset_3236b029d13fe7cf",
+        "person_dataset_32759aa0fbf4a564",
+        "person_dataset_336118d3fc4b8c9d",
+        "person_dataset_3761be3886dc95e9",
+        "person_dataset_39e4a2ebf3b5cdfb",
+        "person_dataset_4522b43039e4f0ea",
+        "person_dataset_45461d8e9c8f8d39",
+        "person_dataset_47bde45aad8e1f00",
+        "person_dataset_6a3706bea327427e",
+        "person_dataset_6c2bd8f4e5ceb31f",
+        "person_dataset_6c6e3472e3fe3f90",
+        "person_dataset_6d3a8dc00edba94b",
+        "person_dataset_76d2bcd33d01b581",
+        "person_dataset_7e66fafb5e7c7301",
+        "person_dataset_8244909ed2961908",
+        "person_dataset_8f9f2853f9499bd4",
+        "person_dataset_90c0a5d1369cfcdc",
+        "person_dataset_9cfd57826d633591",
+        "person_dataset_9f19b882ea9ab801",
+        "person_dataset_9fa8110789cab5a5",
+        "person_dataset_a0ca8586ef0cec22",
+        "person_dataset_aa4bc7bb31daa5b5",
+        "person_dataset_ade3dd6bc27336ea",
+        "person_dataset_b7a75cea3caf3135",
+        "person_dataset_b91e1150fafff17c",
+        "person_dataset_bd0d357648a20d4d",
+        "person_dataset_be83e02aed8b2281",
+        "person_dataset_ca46ef64d7e0ad11",
+        "person_dataset_d0864139cffbae3a",
+        "person_dataset_d3029679ab760a06",
+        "person_dataset_e1e6d9fecf569264",
+        "person_dataset_e9673e301365195f",
+        "person_dataset_f6a6a01f7bf2a79e",
+        "person_dataset_fdf62a3d854ea1a3",
+        "person_dataset_06e011fbb8d24f19",
+        "person_dataset_1d9b229f530f19b6",
+        "person_dataset_461534353d2635f7",
+        "person_dataset_5a744fff7ae49c3d",
+        "person_dataset_8561b18fc1a8fd35",
+        "person_dataset_a56bbbe0f852e2f8",
+        "person_dataset_a9ce1274a4604d0f",
+        "person_hard_10000_pp22_uid_vid_00004_000115",
+        "person_hard_10000_pp22_uid_vid_00004_000230",
+        "person_hard_10000_pp22_uid_vid_00008_000298",
+        "person_hard_10000_pp22_uid_vid_00008_000634",
+        "person_hard_10000_pp22_uid_vid_00044_000038",
+        "person_hard_10000_pp22_uid_vid_00044_000365",
+        "person_hard_10000_pp22_uid_vid_00045_000086",
+        "person_hard_10000_pp22_uid_vid_00045_000202",
+        "person_hard_10000_pp22_uid_vid_00051_000029",
+        "person_hard_10000_pp22_uid_vid_00051_000077",
+        "person_hard_10000_pp22_uid_vid_00051_000106",
+        "person_hard_10000_pp22_uid_vid_00051_000317",
+        "person_hard_10000_pp22_uid_vid_00051_000355",
+        "person_hard_10000_pp22_uid_vid_00058_000288",
+        "person_hard_10000_pp22_uid_vid_00058_000336",
+        "person_hard_10000_pp22_uid_vid_00072_000000",
+        "person_hard_10000_pp22_uid_vid_00072_000072",
+        "person_hard_10000_pp22_uid_vid_00072_000084",
+        "person_hard_10000_pp22_uid_vid_00072_000527",
+        "person_hard_10000_pp22_uid_vid_00072_000623",
+        "person_hard_10000_pp22_uid_vid_00072_000719",
+        "person_hard_10000_pp22_uid_vid_00072_000731",
+        "person_hard_10000_pp22_uid_vid_00078_000144",
+        "person_hard_10000_pp22_uid_vid_00078_000326",
+        "person_hard_10000_pp22_uid_vid_00186_000130",
+        "person_hard_10000_pp22_uid_vid_00196_000210",
+        "person_hard_10000_pp22_uid_vid_00196_000240",
+        "person_hard_10000_pp22_uid_vid_00200_000198",
+        "person_hard_10000_pp22_uid_vid_00200_000462",
+        "person_hard_10000_pp22_uid_vid_00221_000550",
+        "person_hard_10000_pp22_uid_vid_00221_000600",
+        "person_hard_10000_pp22_uid_vid_00221_000880",
+        "person_hard_10000_pp22_uid_vid_00221_001100",
+        "person_hard_10000_pp22_uid_vid_00221_001860",
+        "person_hard_10000_pp22_uid_vid_00221_002020",
+        "person_hard_10000_pp22_uid_vid_00221_002070",
+        "person_hard_10000_pp22_uid_vid_00221_002340",
+        "person_hard_10000_pp22_uid_vid_00221_002420",
+        "person_hard_10000_pp22_uid_vid_00221_002670",
+        "person_hard_10000_pp22_uid_vid_00221_002840",
+        "person_hard_10000_pp22_uid_vid_00221_003180",
+        "person_hard_10000_pp22_uid_vid_00221_003210",
+        "person_hard_10000_pp22_uid_vid_00221_003260",
+        "person_hard_10000_pp22_uid_vid_00221_003360",
+        "person_hard_10000_pp22_uid_vid_00221_003560",
+        "person_hard_10000_pp22_uid_vid_00221_003630",
+        "person_hard_10000_pp22_uid_vid_00222_000050",
+        "person_hard_10000_pp22_uid_vid_00222_000270",
+        "person_hard_10000_pp22_uid_vid_00226_000456",
+        "llvip_visible_190065",
+        "llvip_visible_190112",
+        "llvip_visible_190196",
+        "llvip_visible_190376",
+        "llvip_visible_190578",
+        "llvip_visible_190634",
+        "llvip_visible_200079",
+        "llvip_visible_200085",
+        "llvip_visible_200110",
+        "llvip_visible_200125",
+        "llvip_visible_200145",
+        "llvip_visible_200190",
+        "llvip_visible_200208",
+        "llvip_visible_200222",
+        "llvip_visible_210068",
+        "llvip_visible_210082",
+        "llvip_visible_210147",
+        "llvip_visible_210286",
+        "llvip_visible_210388",
+        "llvip_visible_210401",
+        "llvip_visible_210426",
+        "llvip_visible_220094",
+        "llvip_visible_220193",
+        "llvip_visible_220240",
+        "llvip_visible_230090",
+        "llvip_visible_230220",
+        "llvip_visible_230248",
+        "llvip_visible_230430",
+        "llvip_visible_230440",
+        "llvip_visible_240094",
+        "llvip_visible_240286",
+        "llvip_visible_240375",
+        "llvip_visible_260102",
+        "llvip_visible_260114",
+        "llvip_visible_260162",
+        "llvip_visible_260183",
+        "llvip_visible_260209",
+        "llvip_visible_260332",
+        "llvip_visible_260488",
+        "llvip_visible_260512",
+        "wepdtof_warehouse_000451",
+        "wepdtof_warehouse_000465",
+        "wepdtof_warehouse_000486",
+        "wepdtof_warehouse_000515",
+        "wepdtof_warehouse_000529",
+        "wepdtof_warehouse_000537",
+        "wepdtof_warehouse_000572",
+        "wepdtof_warehouse_000580",
+        "wepdtof_warehouse_000637",
+        "wepdtof_warehouse_000673",
+        "wepdtof_warehouse_000694",
+        "wepdtof_warehouse_000709",
+        "wepdtof_warehouse_000730",
+        "wepdtof_warehouse_000845"
+      ],
+      "scope": "Local source images versus 40k test manifest. Train/val allocation requires actual downloaded split."
+    }
+  },
+  "images": {
+    "L_40k_training.png": {
+      "source_before_cleanup": "reports/camera40k_main/results/camera40k/runs/person40k_main_960_v1/results.png",
+      "sha256": "4f4d331049da9fce6cf388d98491b08657673cc0afe456caed26bdeadc6588c5"
+    },
+    "L_refine_1_training.png": {
+      "source_before_cleanup": "models/refined_cctv_10epochs/runs/person_camera_refine_cctv_v1/results.png",
+      "sha256": "fa6cd5c4e0d75401f75fce35d4d1ba0861df3edba1389f8ea75c31105ffddb1f"
+    },
+    "L_refine_2_training.png": {
+      "source_before_cleanup": "models/refined_cctv_stage2/runs/person_camera_refine_cctv_stage2/results.png",
+      "sha256": "518380be099bca7c669c081e7449092d2f7248fbe491717545d1d09b55e76c54"
+    },
+    "L_high_recall_training.png": {
+      "source_before_cleanup": "models/high_recall_1280/results.png",
+      "sha256": "9b138551cce0b4a0ea742e919953fcd7f9772e6284581a153c1d9e3d2af2bd10"
+    },
+    "L_high_recall_PR.png": {
+      "source_before_cleanup": "models/high_recall_1280/BoxPR_curve.png",
+      "sha256": "478ab812baf6d93623b78c2065f04ffa9798e20c5cd40100babd5bee83bf75ed"
+    },
+    "L_high_recall_confusion.png": {
+      "source_before_cleanup": "models/high_recall_1280/confusion_matrix.png",
+      "sha256": "ea302b1f74b92f1bf1151bd9e2e9392269375f783bad8c55e6e385b38b843965"
+    },
+    "Nano_stage1_training.png": {
+      "source_before_cleanup": "models/nano_40k_stage1/results.png",
+      "sha256": "c1e4485cf78da0e79a927458bad47913fb69dcd618feaf789ccf754ce35bc821"
+    },
+    "Nano_stage2_training.png": {
+      "source_before_cleanup": "models/nano_vip_stage2/results.png",
+      "sha256": "9f3040743d4fb20a5da44b329c6ae0e28af7101488c8748cb6e877e4696db884"
+    },
+    "Nano_stage1_test_PR.png": {
+      "source_before_cleanup": "reports/nano_stage2_evaluation/stage1_clean_test/BoxPR_curve.png",
+      "sha256": "0e82159fe624e68f62ddf81d58a06885c86b879fe136b679280b97fb3cd37c8f"
+    },
+    "Nano_stage2_test_PR.png": {
+      "source_before_cleanup": "reports/nano_stage2_evaluation/stage2_clean_test/BoxPR_curve.png",
+      "sha256": "2a122af72028fbbadfa7f5ec4d6a7f7b99c7535512586408e4653818658a701a"
+    },
+    "Nano_stage1_test_F1.png": {
+      "source_before_cleanup": "reports/nano_stage2_evaluation/stage1_clean_test/BoxF1_curve.png",
+      "sha256": "c8b9978f21f623a346beed81c18a2389692c6d705dd1c0daae635d2eca8842a8"
+    },
+    "Nano_stage2_test_F1.png": {
+      "source_before_cleanup": "reports/nano_stage2_evaluation/stage2_clean_test/BoxF1_curve.png",
+      "sha256": "c882f4c505b26b7c0a1b7a9608687fac8e8ec1cca89074055388f8a0d28e3c03"
+    },
+    "Nano_stage2_test_predictions.jpg": {
+      "source_before_cleanup": "reports/nano_stage2_evaluation/stage2_clean_test/val_batch0_pred.jpg",
+      "sha256": "619930347f6c2168b4b577e2755e6924d6786d29bc11a0dc4a1b2c8919961b91"
+    },
+    "Nano_cctv_predictions.jpg": {
+      "source_before_cleanup": "reports/nano_stage2_evaluation/stage2_cctv_val/val_batch0_pred.jpg",
+      "sha256": "cf4ac0f0717f39f8cf2dca7d39ea7df3f241839583897b824fdfcac2ed0eacc7"
+    },
+    "Nano_cctv_labels.jpg": {
+      "source_before_cleanup": "reports/nano_stage2_evaluation/stage2_cctv_val/val_batch0_labels.jpg",
+      "sha256": "6e36a32c09d94380e31e8f33470f04047086128e948db00986e57072737c31df"
+    },
+    "VMS_loi_01_22395d686289.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_01_22395d686289.jpg",
+      "sha256": "c76cf6e74fae17b618ea2fbfbb9d7605eaca4ebfa31340ff0a23c8fce3965671"
+    },
+    "VMS_loi_02_45067a7865a9.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_02_45067a7865a9.jpg",
+      "sha256": "d82d66435c7fee1909f9425e33fc4cb177a90d7cd3176488705d9411af2cc9e7"
+    },
+    "VMS_loi_03_4f92abe41e33.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_03_4f92abe41e33.jpg",
+      "sha256": "ae54d90fa1148ede33546359fb8aa3ad4d8acfc8db240b61dc9d9379900fe6ca"
+    },
+    "VMS_loi_04_55c1d2db73a8.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_04_55c1d2db73a8.jpg",
+      "sha256": "2f23898b092139c7318a5f8aa148dfef224af83b29cf057d4abf62a76f5ff810"
+    },
+    "VMS_loi_05_60ab4d8c8585.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_05_60ab4d8c8585.jpg",
+      "sha256": "b498bcae08b829705732cb9b0d9b8a0f57b689f8154b7586062d91f80b49f219"
+    },
+    "VMS_loi_06_66061b0bbb4e.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_06_66061b0bbb4e.jpg",
+      "sha256": "ae5ea6e74c1168655a507c52dfea1e9f7009e872983e02062e611d87e12992df"
+    },
+    "VMS_loi_07_78e404ba249b.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_07_78e404ba249b.jpg",
+      "sha256": "3678e840fffc452ec21a75e759afa5a84457603bdf34177775aea0763c701108"
+    },
+    "VMS_loi_08_90767b6c261e.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_08_90767b6c261e.jpg",
+      "sha256": "6296e971c525be500a2f938fa2268c890e09b654bf4cf5907c0da9c23c956ada"
+    },
+    "VMS_loi_09_aba080bee3d4.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_09_aba080bee3d4.jpg",
+      "sha256": "f9a9cfeb02346aa99c1f2ac137f220e731a37cbf655a5483d8ce8d4e01aaca91"
+    },
+    "VMS_loi_10_de625c4b5f54.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_10_de625c4b5f54.jpg",
+      "sha256": "b9c920e7063e690de9c48069b3bce5b1c1dc491673bd267126b6d61cbab6cc68"
+    },
+    "VMS_loi_11_eb56d5734a7c.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_11_eb56d5734a7c.jpg",
+      "sha256": "8bc14005b092d2f3a42e268cf1b45972ec9984b23b3322a206a12579567eaf4f"
+    },
+    "VMS_loi_12_f910facb3d66.jpg": {
+      "source_before_cleanup": "reports\\error_examples\\loi_12_f910facb3d66.jpg",
+      "sha256": "3c860d0bd3b8ce9c36bd526eb8ed04332ee4764a1e847d20142de0996f96ad24"
+    }
+  },
+  "dongla_qualitative_predictions": {
+    "scope": "Three existing kitchen frames, genuine model inference. Illustrative only, not a full 1971-image benchmark. L uses 1280, Nano uses 640. Nano Stage 2 previously used VMS frames in training; results are not independent holdout evidence.",
+    "records": [
+      {
+        "model": "L",
+        "checkpoint": "models\\high_recall_1280\\person_camera_high_recall_v2_best.pt",
+        "weights_sha256": "ce90b78a363b023e3bf45ce4678b0240a10b1f03a2ee0ed480f45694882af9b7",
+        "image": "evaluation\\vms_dongla\\images\\task_1767.jpg",
+        "image_sha256": "e9f941083b050190a8267b3f09575537e7603041ad7a5f65adbc66b42f445608",
+        "source_gt_boxes": 17,
+        "predicted_boxes": 15,
+        "imgsz": 1280,
+        "confidence": 0.25,
+        "output": "reports\\images\\L_DongLa_task_1767.jpg"
+      },
+      {
+        "model": "L",
+        "checkpoint": "models\\high_recall_1280\\person_camera_high_recall_v2_best.pt",
+        "weights_sha256": "ce90b78a363b023e3bf45ce4678b0240a10b1f03a2ee0ed480f45694882af9b7",
+        "image": "evaluation\\vms_dongla\\images\\task_1947.jpg",
+        "image_sha256": "9aa4f328098dbcb1d6250df397decec066acec2991d7db56ad2669d3fc802966",
+        "source_gt_boxes": 0,
+        "predicted_boxes": 0,
+        "imgsz": 1280,
+        "confidence": 0.25,
+        "output": "reports\\images\\L_DongLa_task_1947.jpg"
+      },
+      {
+        "model": "L",
+        "checkpoint": "models\\high_recall_1280\\person_camera_high_recall_v2_best.pt",
+        "weights_sha256": "ce90b78a363b023e3bf45ce4678b0240a10b1f03a2ee0ed480f45694882af9b7",
+        "image": "evaluation\\vms_dongla\\images\\task_2869.jpg",
+        "image_sha256": "8ceed6a66019ad74fc97c920376dec4c06bd0a1a9a123114845e3fe08937cf79",
+        "source_gt_boxes": 4,
+        "predicted_boxes": 4,
+        "imgsz": 1280,
+        "confidence": 0.25,
+        "output": "reports\\images\\L_DongLa_task_2869.jpg"
+      },
+      {
+        "model": "Nano",
+        "checkpoint": "models\\nano_vip_stage2\\person_yolo26n_vip_vms_best.pt",
+        "weights_sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f",
+        "image": "evaluation\\vms_dongla\\images\\task_1767.jpg",
+        "image_sha256": "e9f941083b050190a8267b3f09575537e7603041ad7a5f65adbc66b42f445608",
+        "source_gt_boxes": 17,
+        "predicted_boxes": 16,
+        "imgsz": 640,
+        "confidence": 0.25,
+        "output": "reports\\images\\Nano_DongLa_task_1767.jpg"
+      },
+      {
+        "model": "Nano",
+        "checkpoint": "models\\nano_vip_stage2\\person_yolo26n_vip_vms_best.pt",
+        "weights_sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f",
+        "image": "evaluation\\vms_dongla\\images\\task_1947.jpg",
+        "image_sha256": "9aa4f328098dbcb1d6250df397decec066acec2991d7db56ad2669d3fc802966",
+        "source_gt_boxes": 0,
+        "predicted_boxes": 0,
+        "imgsz": 640,
+        "confidence": 0.25,
+        "output": "reports\\images\\Nano_DongLa_task_1947.jpg"
+      },
+      {
+        "model": "Nano",
+        "checkpoint": "models\\nano_vip_stage2\\person_yolo26n_vip_vms_best.pt",
+        "weights_sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f",
+        "image": "evaluation\\vms_dongla\\images\\task_2869.jpg",
+        "image_sha256": "8ceed6a66019ad74fc97c920376dec4c06bd0a1a9a123114845e3fe08937cf79",
+        "source_gt_boxes": 4,
+        "predicted_boxes": 3,
+        "imgsz": 640,
+        "confidence": 0.25,
+        "output": "reports\\images\\Nano_DongLa_task_2869.jpg"
+      }
+    ]
+  },
+  "presentation_delivery": {
+    "file": "slides\\Bao_cao_tien_do_Phat_hien_nguoi_YOLO26L_Nano.pptx",
+    "slides": 29,
+    "slides_with_actual_images": 12,
+    "verified_in_microsoft_powerpoint": true,
+    "personal_pronouns": false,
+    "upload_work": "Stopped at user request; original local datasets preserved."
+  },
+  "nano_stage2_vms330_reviewed_640": {
+    "source": "evaluation/nguoi_tap_test_330/nano_stage2_640/metrics.json",
+    "data": {
+      "images": 330,
+      "gt": 5261,
+      "operating_points": {
+        "0.15": {
+          "tp": 4195,
+          "fp": 842,
+          "fn": 1066,
+          "precision": 0.832837006154457,
+          "recall": 0.7973769245390611,
+          "negative_images": 0,
+          "negative_images_with_fp": 0
+        },
+        "0.25": {
+          "tp": 3867,
+          "fp": 410,
+          "fn": 1394,
+          "precision": 0.9041384147767126,
+          "recall": 0.7350313628587721,
+          "negative_images": 0,
+          "negative_images_with_fp": 0
+        }
+      },
+      "model": "D:\\Person Detection Model\\models\\nano_vip_stage2\\person_yolo26n_vip_vms_best.pt",
+      "weight_bytes": 5452613,
+      "weights_sha256": "e72bad4a7b80af33092d6118c9b6de5876494a03984e9192061effba0785ce5f",
+      "data": "D:\\Person Detection Model\\evaluation\\nguoi_tap_test_330\\reviewed_test\\data.yaml",
+      "split": "test",
+      "imgsz": 640,
+      "ultralytics": "8.4.210",
+      "torch": "2.14.1+cpu",
+      "device": "cpu",
+      "metrics": {
+        "metrics/precision(B)": 0.8689213972480897,
+        "metrics/recall(B)": 0.7709560919977191,
+        "metrics/mAP50(B)": 0.877941785744118,
+        "metrics/mAP50-95(B)": 0.5043625479738076,
+        "fitness": 0.5043625479738076
+      },
+      "speed_ms": {
+        "preprocess": 1.1648142424360919,
+        "inference": 20.12429515144146,
+        "loss": 0.00016696968955467597,
+        "postprocess": 0.6343927272113928
+      },
+      "matching": "Single-class, IoU >= 0.5, greedy descending IoU, one-to-one; confidence fixed at 0.15/0.25.",
+      "scope": "Static labelled images. P/R in metrics uses library-selected F1 point; operating_points uses fixed confidence. No camera-hour FP claim.",
+      "label_provenance": {
+        "snapshot_at": "2026-11-13T06:10:16.029108+00:00",
+        "annotation_snapshot_sha256": "8bac4e60b2a0dae8821abe4fa504d8ca7817d809954c3b9f553d9a76ff5b475f",
+        "scope": "Evaluation only. L-assisted labels with visual corrections; not certified ground truth.",
+        "limitations": [
+          "L-assisted labels are not independently certified ground truth.",
+          "All 330 images contain person annotations; no negative-only image evaluation.",
+          "Do not use this test to select training hyperparameters."
+        ]
+      }
+    }
+  }
+}
